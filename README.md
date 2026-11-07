@@ -59,7 +59,8 @@ Packages that CiviCRM core already ships (Guzzle, `psr/log`,
 - Use the range that covers the core versions the extension supports. Never
   use `*`: it hides incompatibilities.
 - When the `provide` range does not satisfy a requirement, Composer installs its
-  own copy without a warning. Check `composer.lock` after an update.
+  own copy without a warning. Check `composer.lock` after an update;
+  civikitchen's `ckdeps` fails when it installs a package core also ships.
 
 Strauss also writes `vendor/composer/autoload_aliases.php`, which would map the
 unprefixed names to the extension's copy. The `composer dump-autoload` that
