@@ -18,6 +18,9 @@ therefore runs this library through
 
 ```json
 {
+  "repositories": [
+    {"type": "vcs", "url": "https://github.com/civico-de/stdlib"}
+  ],
   "require": {
     "civico-de/stdlib": "^0.1"
   },
@@ -47,7 +50,7 @@ therefore runs this library through
   build it with `composer install --no-dev` for releases and deploys.
 - Load `vendor/autoload.php` from the extension's main file.
 - `.civikitchen/strauss.php` runs a pinned, checksum-verified Strauss release
-  from the system temp directory. The [civikitchen](https://github.com/jfilter/civikitchen)
+  from the system temp directory. The [civikitchen](https://github.com/civico-de/civikitchen)
   scaffold provides it. Any build that keeps the phar outside the extension
   directory works too.
 
