@@ -195,12 +195,28 @@ final class ExpectTest extends TestCase {
     yield 'empty string' => [''];
     yield 'garbage' => ['not a date'];
     yield 'array' => [[]];
+    yield 'int' => [1234];
+    yield 'negative int' => [-1];
+    yield 'zero' => [0];
+    yield 'unix timestamp int' => [1700000000];
+    yield 'float' => [1.5];
+    yield 'bool' => [TRUE];
   }
 
   #[DataProvider('notTimestamps')]
   public function testTimestampThrows(mixed $value): void {
     $this->expectException(\UnexpectedValueException::class);
     Expect::timestamp($value);
+  }
+
+  public function testTimestampMessageNamesTheType(): void {
+    try {
+      Expect::timestamp(1700000000);
+      self::fail('No exception');
+    }
+    catch (\UnexpectedValueException $e) {
+      self::assertSame('Expected a date string, got int', $e->getMessage());
+    }
   }
 
   public function testMessageNamesTheTypeNotTheValue(): void {

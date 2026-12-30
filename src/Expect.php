@@ -82,7 +82,10 @@ final class Expect {
    * A date string strtotime() understands, as a Unix timestamp.
    */
   public static function timestamp(mixed $value): int {
-    $timestamp = strtotime(self::str($value));
+    if (!is_string($value)) {
+      throw self::unexpected('a date string', $value);
+    }
+    $timestamp = strtotime($value);
     return $timestamp === FALSE ? throw new \UnexpectedValueException('Expected a date, got an unparsable string') : $timestamp;
   }
 
